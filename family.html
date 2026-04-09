@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maa Papa Ke Naam</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Quicksand:wght@400;500;700&family=Dancing+Script:wght@400;600;700&display=swap');
+    
+    /* YOUR ORIGINAL ANIMATIONS - ENHANCED */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 26px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    /* NEW: Sparkles for cuteness */
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      animation: sparkleFloat 12s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10% { opacity: 0.9; }
+      100% { transform: translateY(-100vh) scale(1.3); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .letter-reveal {
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      animation: letterFloatIn 0.8s ease forwards;
+    }
+
+    .typing-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      filter: blur(6px);
+      animation: dreamyReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      margin-bottom: 16px;
+      line-height: 1.9;
+    }
+
+    .typing-delay-1 { animation-delay: 0.8s; }
+    .typing-delay-2 { animation-delay: 2.6s; }
+    .typing-delay-3 { animation-delay: 4.8s; }
+    .typing-delay-4 { animation-delay: 6.8s; }
+    .typing-delay-5 { animation-delay: 9.2s; }
+
+    @keyframes letterFloatIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes dreamyReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+        filter: blur(8px);
+      }
+      60% {
+        opacity: 0.85;
+        transform: translateY(-4px) scale(1.01);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* NEW: Sequential Photo Animation */
+    @keyframes photoMagicReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-180deg);
+        filter: blur(12px);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.1) rotate(5deg);
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes photoSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+      }
+      70% {
+        opacity: 0.9;
+        transform: translateY(-5px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3, #ede9fe, #fff8f8);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      color: #333;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #ec4899);
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+      color: white;
+      box-shadow: 0 20px 50px rgba(236, 72, 153, 0.4);
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      text-shadow: 0 6px 25px rgba(255,255,255,0.5);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: bounce 3s infinite;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      text-shadow: 0 3px 15px rgba(255,255,255,0.4);
+    }
+
+    /* YOUR ORIGINAL SECTION STYLES - ENHANCED */
+    section {
+      border-radius: 24px;
+      box-shadow: 0 15px 50px rgba(139,92,246,0.2);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255,255,255,0.4);
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      color: #be185d;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      text-shadow: 0 4px 15px rgba(190, 24, 93, 0.3);
+    }
+
+    .timeline {
+      padding-left: 25px;
+    }
+
+    .timeline li {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      position: relative;
+    }
+
+    .timeline li::before {
+      content: '💖';
+      position: absolute;
+      left: -35px;
+      font-size: 1.2rem;
+    }
+
+    /* ENHANCED GALLERY - SAME STRUCTURE */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery div {
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      min-height:280px;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      background: linear-gradient(135deg, #ffeef8, #fff5fb);
+      padding: 50px 25px;
+      text-align: center;
+      border-radius: 20px;
+      color: #7c3aed;
+      box-shadow: 0 12px 35px rgba(236,72,153,0.2);
+      border: 3px solid rgba(255, 182, 193, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery div:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 25px 60px rgba(236,72,153,0.35);
+      border-color: rgba(236,72,153,0.7);
+    }
+
+    .gallery div::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      transition: left 0.7s;
+    }
+
+    .gallery div:hover::before {
+      left: 100%;
+    }
+
+    .letter {
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #fffaf0, #fff8f0);
+      padding: 25px;
+      border-left: 6px solid #ff9999;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 153, 153, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+      color: #555;
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: 0 -10px 30px rgba(139,92,246,0.15);
+    }
+
+    /* YOUR ORIGINAL BUTTONS - ENHANCED */
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ec4899, #db2777, #ec4899);
+      background-size: 200% 200%;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(236,72,153,0.4);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      background-position: 100% 0;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 45px rgba(236,72,153,0.6);
+    }
+
+    /* ENHANCED PHOTO GALLERY MODAL */
+    .photo-gallery-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .photo-gallery-container {
+      background: linear-gradient(135deg, #fff7fb, #fdf2f8, #fff7fb);
+      max-width: 1000px;
+      width: 95%;
+      max-height: 90vh;
+      border-radius: 35px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      position: relative;
+      animation: popIn 0.5s ease;
+      border: 6px solid rgba(255,255,255,0.7);
+      overflow-y: auto;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+      padding: 25px 0;
+    }
+
+    .photo-item {
+      opacity: 0;
+      background: rgba(255,255,255,0.98);
+      border-radius: 25px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(236,72,153,0.25);
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      border: 4px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-12px) scale(1.08);
+      box-shadow: 0 35px 70px rgba(236,72,153,0.45);
+      border-color: rgba(236,72,153,0.7);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    .photo-title {
+      font-weight: 700;
+      color: #be185d;
+      font-size: 1rem;
+    }
+
+    .modal-title {
+      font-family: 'Great Vibes', cursive;
+      color: #be185d;
+      font-size: 3.2rem;
+      margin-bottom: 25px;
+      text-shadow: 0 6px 20px rgba(190,24,93,0.4);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 25px;
+      right: 30px;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.7rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236,72,153,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.15) rotate(180deg);
+      box-shadow: 0 15px 35px rgba(236,72,153,0.7);
+    }
+
+    /* GIFT MODAL - SAME AS ORIGINAL BUT CUTER */
+    #giftModal {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter: blur(20px);
+      z-index:999;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    #giftModal > div {
+      background: linear-gradient(135deg, #fff7fb, #fdf2f8);
+      max-width:700px;
+      width:100%;
+      border-radius:30px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+      border: 4px solid rgba(255,255,255,0.6);
+      animation: popIn 0.6s ease;
+    }
+
+    #giftBox {
+      cursor:pointer;
+      font-size:90px;
+      animation: bounce 1.8s infinite;
+      filter: drop-shadow(0 12px 35px rgba(255,182,193,0.6));
+    }
+
+    #secretLetter {
+      background:linear-gradient(135deg,#fff7fb,#fdf2f8);
+      padding:35px;
+      border-radius:28px;
+      border:3px solid #f9a8d4;
+      line-height:1.9;
+      font-size:1.08rem;
+      color:#444;
+      overflow:hidden;
+      box-shadow:0 25px 60px rgba(236,72,153,0.25);
+      margin-top:25px;
+    }
+
+    @media (max-width: 768px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(9, auto);
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ADDED: Sparkles for extra cuteness -->
+  <div class="sparkles" id="sparkles"></div>
+  
+  <!-- YOUR ORIGINAL HEARTS -->
+  <div class="hearts">
+    <span class="heart" style="left: 5%; animation-delay: 0s;">💕</span>
+    <span class="heart" style="left: 15%; animation-delay: 2s;">❤️</span>
+    <span class="heart" style="left: 30%; animation-delay: 4s;">💖</span>
+    <span class="heart" style="left: 45%; animation-delay: 1s;">💕</span>
+    <span class="heart" style="left: 60%; animation-delay: 3s;">💗</span>
+    <span class="heart" style="left: 75%; animation-delay: 5s;">❤️</span>
+    <span class="heart" style="left: 90%; animation-delay: 2.5s;">💞</span>
+  </div>
+
+  <!-- YOUR EXACT ORIGINAL CONTENT -->
+  <header>
+    <h1>💖 Maa Papa Ke Naam 💖</h1>
+    <p>Aap dono ke Pyaar aur Sacrifice ke liye ek chhotu sa Thank Youuu😭💞</p>
+  </header>
+
+  <section>
+    <h2>✨ Ye Website Kyun?</h2>
+    <p>
+      Ye website sirf ek page nahi hai, balki mere dil ki woh saari baatein hain jo shayad main aapse keh nahi paata. Mere har sapne,
+      har chhoti badi jeet, aur har muskurahat ke peeche aap dono ka pyaar, sacrifice aur duaayein hain. Aapne apni khushiyon ko side rakhkar
+      meri zindagi ko behtar banaya, mujhe sambhala, samjhaya aur hamesha aage badhne ki himmat di. Shayad main words mein kabhi poori tarah
+      express na kar paun, lekin dil se main har roz aapka shukr ada karta hoon❤️
+    </p>
+  </section>
+
+  <section>
+    <h2>🌈 Hamari Journey</h2>
+    <ul class="timeline">
+      <li>❤️ Mere bachpan ki sabse pyaari yaadein</li>
+      <li>📚 Meri padhai ke liye aapke sacrifices</li>
+      <li>💻 Har mushkil waqt mein aapka bharosa</li>
+      <li>🌟 Mera wada ki ek din aapko proud feel karaunga</li>
+      <li>🤗 Har chhoti badi jeet mein aapka saath</li>
+      <li>🙏 Aapki duaon ne mujhe har baar sambhala</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>💎 Aap Dono Se Kya Seekha</h2>
+    <p>
+      Maa, aapse maine seekha ki pyaar bina sharton ke hota hai, aur ghar sirf deewaron se nahi, parivaar ke ehsaas se banta hai. Aapne har mushkil
+      waqt mein mujhe sambhala, mere darr ko apni muskurahat se halka kiya aur har baar bina bole samajh liya ki mujhe kya chahiye. Papa, aapse maine
+      seekha ki zimmedari kya hoti hai, sacrifice kya hota hai, aur kaise insaan thakne ke baad bhi apne parivaar ke liye khada rehta hai. Aap dono ne
+      mujhe sirf paala nahi, balki ek achha insaan banna bhi sikhaya. Mere liye aap dono sirf parents nahi, meri poori duniya ho🥹
+    </p>
+  </section>
+
+  <section>
+    <h2>🌸 Mere Dil Ki Baatein</h2>
+    <p>
+      Jab bhi main thak jaata hoon, mujhe yaad aata hai ki aap dono ne mere liye kitna kuch kiya hai.
+      Aapki umeedein mere liye pressure nahi, motivation hain. Main chahta hoon ki ek din aap dono
+      chain se muskurao aur bolo — hamara beta sach mein hamari mehnat ka sabse pyara result hai☺️
+    </p>
+  </section>
+
+  <!-- YOUR EXACT GALLERY SECTION -->
+  <section>
+    <h2>📸 Hamari Yaadein</h2>
+    <div class="gallery">
+      <div style="display:flex; flex-direction:column; justify-content:flex-start; align-items:center; padding-top:30px; gap:16px;">
+        <div style="margin-top:0; font-size:1.3rem;">👶 Bachpan Ki Yaadein</div>
+        <button onclick="openPhotoGallery('childhood')" style="margin-top:auto; padding:12px 20px; font-size:1rem;">✨ Khul Ja Sim Sim ✨</button>
+      </div>
+
+      <div>🏞️ Family Trip Ki Yaadein<br><br><button onclick="openPhotoGallery('trip')" style="margin-top:auto; padding:12px 20px; font-size:1rem;">✨ Khul Ja Sim Sim ✨</button></div>
+      <div>😊 Recent Happy Yaadein<br><br><button onclick="openPhotoGallery('happy')" style="margin-top:auto; padding:12px 20px; font-size:1rem;">✨ Khul Ja Sim Sim ✨</button></div>
+      <div>🎂 Special Occasion Ki Yaadein<br><br><button onclick="openPhotoGallery('special')" style="margin-top:auto; padding:12px 20px; font-size:1rem;">✨ Khul Ja Sim Sim ✨</button></div>
+    </div>
+  </section>
+
+  <!-- YOUR ORIGINAL MODAL -->
+  <div id="photoGalleryModal" class="photo-gallery-modal">
+    <div class="photo-gallery-container">
+      <button class="close-btn" onclick="closePhotoGallery()">×</button>
+      <h2 id="galleryTitle" class="modal-title">📸 Hamari Yaadein</h2>
+      <div id="photoGrid" class="photo-grid">
+        <!-- Photos will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>🎯 Mere Sapne, Aapke Naam</h2>
+    <p>
+      Mere sapne sirf mere nahi hain — unmein aap dono ki umeedein, mehnat aur duaayein basi hain.
+      Main har din better banne ki koshish isliye karta hoon kyunki mujhe pata hai mere peeche aapka bharosa khada hai❤️‍🩹
+    </p>
+  </section>
+
+  <section>
+    <h2>🌟 Future Promise</h2>
+    <p>
+      Main promise karta hoon ki main hamesha aapka respect karunga, aapko khush rakhunga,
+      aur ek din aapko woh saari khushiyan dunga jinki aapne mere liye qurbani di.
+      Aapka sapna hi meri manzil hai❣️
+    </p>
+  </section>
+
+  <!-- YOUR EXACT GIFT SECTION -->
+  <section>
+    <h2>💌 Meri Dil Se Baat</h2>
+    <div class="letter">
+      Pyare Maa Papa,<br><br>
+      Jab bhi main apni life ke baare mein sochta hoon, sabse pehle aap dono ka chehra yaad aata hai. Mujhe yaad hai woh chhoti chhoti cheezein jo shayad
+      main tab samajh nahi paata tha — aapka apni zarooraton ko chhod dena, meri khushi ke liye extra mehnat karna, mere liye pareshaan rehna, aur har baar
+      bina shikayat ke mere saath khade rehna. Papa, aapne jo mehnat ki, jo zimmedari uthayi, aur jo sacrifice kiye, un sab ne mujhe har roz inspire kiya hai.
+      Maa, aapne jo pyaar diya, jo duaayein di, aur jo himmat di, usne mujhe har mushkil se nikalna sikhaya.
+      <br><br>
+      Main shayad perfect nahi hoon, lekin itna zaroor jaanta hoon ki meri har koshish, har sapna aur har success ka asli haq aap dono ka hai.
+      Main promise karta hoon ki main kabhi aapka sar jhukne nahi dunga. Main puri mehnat karunga, aapko hamesha khush rakhne ki koshish karunga,
+      aur ek din aapko woh sukoon dunga jiske aap haqdar ho. Aap mere liye sirf maa papa nahi, meri strength, meri dua aur meri duniya ho💞
+      <br><br>
+      Hamesha dil se shukraguzaar,<br>
+      Aapka TAKUA😁
+    </div>
+    <button onclick="openGift()">🎁 Yahan Click Kijiye 🎁</button>
+
+    <!-- YOUR EXACT GIFT MODAL -->
+    <div id="giftModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center; padding:20px;">
+      <div style="background:linear-gradient(135deg, #fff7fb, #fdf2f8); max-width:700px; width:100%; border-radius:25px; padding:30px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2); animation: popIn 0.6s ease; border:3px solid rgba(255,255,255,0.6);">
+        <div id="giftBox" onclick="showLetter()" style="cursor:pointer; font-size:80px; animation: bounce 1.5s infinite; filter: drop-shadow(0 10px 25px rgba(255,182,193,0.5));">🎁</div>
+        <p id="giftText" style="font-size:1.2rem; color:#be185d; margin-top:10px;">Is pyare gift box par click karo 💝</p>
+        <div id="secretLetter" style="display:none; margin-top:20px; text-align:left; background:linear-gradient(135deg,#fff7fb,#fdf2f8); padding:30px; border-radius:24px; border:2px solid #f9a8d4; line-height:1.9; font-size:1.05rem; color:#444; overflow:hidden; box-shadow:0 20px 50px rgba(236,72,153,0.2);">
+          <div id="letterContent" class="letter-reveal">
+          <h3 style="text-align:center; color:#be185d; margin-bottom:18px; font-family:'Great Vibes',cursive; font-size:2rem;">💌 Aap Dono Ke Naam Ek Aur Chhoti Si Baat</h3>
+          <p class="typing-line typing-delay-1">Ammi Papa, aap dono meri zindagi ki sabse khoobsurat blessing ho. Aapke bina meri duniya adhuri hai.</p>
+          <p class="typing-line typing-delay-2">Aapne mujhe sirf chalna nahi sikhaya, balki har girne ke baad uthna bhi sikhaya. Aapka pyaar meri taqat hai.</p>
+          <p class="typing-line typing-delay-3">Main chahta hoon ki meri har khushi, har success aur meri puri zindagi ka sukoon sabse pehle aap dono tak pahunche. Main har din ye dua karta hoon ki Allah aapko hamesha sehat, khushi aur lambi zindagi de.</p>
+          <p class="typing-line typing-delay-4">Aap mere liye sirf parents nahi, meri jaan, meri duniya aur meri sabse pyari dua ho.</p>
+          <p class="typing-line typing-delay-5" style="text-align:center; font-size:1.2rem; font-weight:700; color:#db2777; margin-top:24px;">🌹 Hamesha aur hamesha, I always love you Ammi Papa ❤️🥹💖✨</p>
+          </div>
+        </div>
+        <button onclick="closeGift()" style="margin-top:20px; padding:12px 24px;">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    💖 Dil se banaya gaya, sirf Maa Papa ke liye. 💖<br>
+    Aap mere liye duniya ho. Thank you for everything 🌍✨<br><br>
+    🎁 A Small Gift For You — By Irtequa 💕🌸✨
+  </footer>
+
+  <script>
+    // YOUR EXACT ORIGINAL PHOTO DATA
+    const photoGalleries = {
+      childhood: {
+        title: "👶 Bachpan Ki Yaadein",
+        photos: [
+          { src: "bachpan1.jpg", title: "Ajeeb-O-Gareeb😂" },
+          { src: "bachpan2.jpg", title: "Big Bro Birthday🥳" },
+          { src: "bachpan3.jpg", title: "Ghummi Karne😗" },
+          { src: "bachpan4.jpg", title: "Masoom Log😚" },
+          { src: "bachpan5.jpg", title: "CHINA😁" },
+          { src: "bachpan6.jpg", title: "Jadooooooo🪄" },
+          { src: "bachpan7.jpg", title: "Pyaari muskurahat🥰" },
+          { src: "bachpan8.jpg", title: "Weird Face Competition☠️" },
+          { src: "bachpan9.jpg", title: "Chashme Wale😍" }
+        ]
+      },
+      trip: {
+        title: "🏞️ Family Trip Ki Yaadein",
+        photos: [
+          { src: "trip1.jpg", title: "Ammi ke Ghosle Me🤣" },
+          { src: "trip2.jpg", title: "Sparrow bhaiya ke saath💀" },
+          { src: "trip3.jpg", title: "New Ghar😅" },
+          { src: "trip4.jpg", title: "3 DON🗿" },
+          { src: "trip5.jpg", title: "Pappa JI🫡" },
+          { src: "trip6.jpg", title: "Sundar Nazare💝" },
+          { src: "trip7.jpg", title: "Amma JI😘" },
+          { src: "trip8.jpg", title: "Pahado Ki Uchaiyon Pe😵‍💫" },
+          { src: "trip9.jpg", title: "Trip ka best shot😘😘" }
+        ]
+      },
+      happy: {
+        title: "😊 Recent Happy Yaadein",
+        photos: [
+          { src: "happy1.jpg", title: "Cutest Couple🤭" },
+          { src: "happy2.jpg", title: "Papa Ki Patni Ke Sath" },
+          { src: "happy3.jpg", title: "Still Baddie💅🏻" },
+          { src: "happy4.jpg", title: "Omfooo😙" },
+          { src: "happy5.jpg", title: "AURA Bolte🔥" },
+          { src: "happy6.jpg", title: "Saree Queen🤩" },
+          { src: "happy7.jpg", title: "DHOOM Machale🫣" },
+          { src: "happy8.jpg", title: "Hehehehehe😏" },
+          { src: "happy9.jpg", title: "Baddie Again💅🏻" }
+        ]
+      },
+      special: {
+        title: "🎂 Special Occasion Ki Yaadein",
+        photos: [
+          { src: "special1.jpg", title: "Cake Khalo Friends🎂" },
+          { src: "special2.jpg", title: "Free me gift le rha😭" },
+          { src: "special3.jpg", title: "Finally!! Puri Family😊" },
+          { src: "special4.jpg", title: "Bechara Musaddique🤣🤣" },
+          { src: "special5.jpg", title: "Aag Bujhane Ke Liye Tayyar🚒" },
+          { src: "special6.jpg", title: "Bade Bhaiyaaa😎" },
+          { src: "special7.jpg", title: "Bade Bhaiya With Apne Se Badi Bahans😄" },
+          { src: "special8.jpg", title: "Mata Shri In Saree👧" },
+          { src: "special9.jpg", title: "Mata Shri In Saree Again🫠" }
+        ]
+      }
+    };
+
+    /* FIXED: Sequential 3x3 Animation - ONE BY ONE */
+    function openPhotoGallery(type) {
+      const gallery = photoGalleries[type];
+      document.getElementById('galleryTitle').textContent = gallery.title;
+      const photoGrid = document.getElementById('photoGrid');
+      photoGrid.innerHTML = '';
+
+      // Create ALL 9 photos first (hidden)
+      gallery.photos.forEach((photo, index) => {
+        const photoItem = document.createElement('div');
+        photoItem.className = 'photo-item';
+        photoItem.dataset.index = index;
+        photoItem.style.animationDelay = '0s'; // Reset
+        photoItem.innerHTML = `
+          <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+          <div class="photo-title">${photo.title}</div>
+        `;
+        photoGrid.appendChild(photoItem);
+      });
+
+      document.getElementById('photoGalleryModal').style.display = 'flex';
+      
+      // MAGIC: Reveal ONE BY ONE in 3x3 grid order (200ms delay each)
+      const photoItems = document.querySelectorAll('.photo-item');
+      photoItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.style.opacity = '1';
+          item.style.animation = 'photoMagicReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards';
+        }, index * 200); // 200ms between each photo = 1.8s total
+      });
+    }
+
+    function closePhotoGallery() {
+      document.getElementById('photoGalleryModal').style.display = 'none';
+      document.getElementById('photoGrid').innerHTML = '';
+    }
+
+    // YOUR EXACT ORIGINAL GIFT FUNCTIONS
+    function openGift() {
+      document.getElementById('giftModal').style.display = 'flex';
+    }
+
+    function showLetter() {
+      document.getElementById('giftBox').style.display = 'none';
+      document.getElementById('giftText').style.display = 'none';
+      const letter = document.getElementById('secretLetter');
+      const content = document.getElementById('letterContent');
+      letter.style.display = 'block';
+      content.classList.remove('letter-reveal');
+      void content.offsetWidth;
+      content.classList.add('letter-reveal');
+
+      document.querySelectorAll('.typing-line').forEach((line) => {
+        line.style.animation = 'none';
+        void line.offsetWidth;
+        line.style.animation = '';
+      });
+    }
+
+    function closeGift() {
+      document.getElementById('giftModal').style.display = 'none';
+      document.getElementById('giftBox').style.display = 'block';
+      document.getElementById('giftText').style.display = 'block';
+      document.getElementById('secretLetter').style.display = 'none';
+    }
+
+    // YOUR ORIGINAL MODAL CLOSE
+    window.onclick = function(event) {
+      const photoModal = document.getElementById('photoGalleryModal');
+      const giftModal = document.getElementById('giftModal');
+      
+      if (event.target === photoModal) {
+        closePhotoGallery();
+      }
+      if (event.target === giftModal) {
+        closeGift();
+      }
+    }
+
+    // NEW: Add sparkles on load
+    window.addEventListener('load', function() {
+      const sparkles = document.getElementById('sparkles');
+      const sparklesList = ['✨','⭐','🌟','💫','🌈','💖'];
+      for(let i = 0; i < 25; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = sparklesList[Math.floor(Math.random() * sparklesList.length)];
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = Math.random() * 12 + 's';
+        sparkle.style.animationDuration = (8 + Math.random() * 8) + 's';
+        sparkles.appendChild(sparkle);
+      }
+    });
+  </script>
+</body>
+</html>
